@@ -1,0 +1,73 @@
+﻿@model ML.Permiso
+
+@{
+}
+
+<head>
+    <title>Permisos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+</head>
+<body>
+    <div class="container my-5">
+        <h1 class="mb-4">Permisos</h1>
+
+        @using (Html.BeginForm("Permisos", "Permisos", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    @ViewBag.Message
+                </div>
+            }
+            @Html.HiddenFor(model => model.Empleado!.IdEmpleado)
+
+            <div class="row g-3">
+                <div class="col-md-4 mb-3">
+                    @if (Model.IdPermiso > 0)
+                    {
+                        @Html.LabelFor(model => model.RangoFechaHora, new { @class = "form-label" })
+                        <input id="rangoFechaHora" name="RangoFechaHora" class="form-control" />
+
+                    }
+                    else
+                    {
+                        @Html.LabelFor(model => model.FechaSolicitud, new { @class = "form-label" })
+                        <input id="rangoFechaHora" name="RangoFechaHora" class="form-control" />
+                    }
+
+                </div>
+
+
+                <div class="col-md-2 mb-3">
+                    @Html.LabelFor(model => model.HoraInicio, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.HoraInicio, new { @class = "form-control", type = "time" })
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    @Html.LabelFor(model => model.HoraFin, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.HoraFin, new { @class = "form-control", type = "time" })
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(model => model.Motivo, new { @class = "form-label" })
+                    @* @Html.TextBoxFor(model => model.Motivo, new { @class = "form-control" }) *@
+                    <textarea id="Permiso.Motivo" name="Motivo" class="form-control"></textarea>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <a class="btn btn-secondary" href="@Url.Action("CardsGetAll", "Empleados")">Regresar</a>
+                </div>
+                <div class="col-md-6 text-end">
+                    <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="~/js/Empleados/FlutPicker.js"></script>
+</body>

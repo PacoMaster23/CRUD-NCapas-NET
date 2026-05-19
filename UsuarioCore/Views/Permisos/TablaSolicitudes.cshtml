@@ -1,0 +1,104 @@
+﻿@model ML.Permiso
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<h1>ESTO ES LA TABLA DE SOLICITUDES</h1>
+
+<div class="container">
+
+    <div class="row">
+
+        @using (Html.BeginForm("TablaSolicitudes", "Permisos", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+
+
+
+            <div class="container">
+                <div class="row my-3">
+
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            @TempData["Message"]
+                        </div>
+                    }
+                    <div class="col-md-4 ">
+                        @Html.LabelFor(model => model.Empleado.Nombre, "Empleado", new { @class = "label-control" })
+                        @Html.TextBoxFor(model => model.Empleado.Nombre, new { @class = "form-control", value = "" })
+                    </div>
+
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.Empleado.Departamento.Descripcion, "Departamento", new { @class = "label-control" })
+                        @Html.DropDownListFor(model => model.Empleado.Departamento.IdDepartamento, new SelectList(Model.Empleado.Departamento.Departamentos, "IdDepartamento", "Descripcion"), "Selecciona un Departamento", new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-primary">Buscar <i class="bi bi-search"></i></button>
+                    </div>
+                </div>
+
+            </div>
+
+        }
+
+
+
+
+    </div>
+
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Empleado</th>
+                        <th>Departamento</th>
+                        <th>Fecha Solcitud</th>
+                        <th>Motivo</th>
+                        <th>Fecha de Permiso</th>
+                        <th>Status</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (ML.Permiso item in Model.Permisos)
+                    {
+                        <tr>
+                            <td>@item.Empleado?.Nombre</td>
+                            <td>@item.Empleado?.Departamento?.Descripcion</td>
+                            <td>@item.FechaSolicitud.ToString("dd/MM/yyyy")</td>
+                            <td>@item.Motivo</td>
+                            <td>@item.FechaPermiso</td>
+                            <td>
+                                @if (item.StatusPermiso.IdStatusPermiso == 1)
+                                {
+                                    <a href="@Url.Action("CambiarEstado", "Permisos", new { IdPermiso = item.IdPermiso, IdStatusPermiso = 2})" class="btn btn-success">Aprobar</a>
+                                    <a href="@Url.Action("CambiarEstado", "Permisos", new { IdPermiso = item.IdPermiso, IdStatusPermiso = 3 })" class="btn btn-danger">Rechazar</a>
+                                }
+                                else
+                                {
+                                    @* No mostrar botones si ya fue aprobado o rechazado *@
+                                    @if (item.StatusPermiso.IdStatusPermiso == 2)
+                                    {
+                                        <span class="text-success">Aprobado</span>
+                                    }
+                                    else if (item.StatusPermiso.IdStatusPermiso == 3)
+                                    {
+                                        <span class="text-danger">Rechazado</span>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
